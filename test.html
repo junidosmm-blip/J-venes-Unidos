@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Semanal - Jóvenes Unidos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-100 min-h-screen">
+    <div class="max-w-2xl mx-auto p-6">
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+            <h1 class="text-3xl font-bold text-blue-700 mb-2">Prueba Semanal</h1>
+            <p class="text-gray-500 mb-8">Semana 3 • Julio 2026</p>
+
+            <!-- Photo Upload -->
+            <div class="mb-8 border border-dashed border-gray-300 rounded-2xl p-6 text-center">
+                <p class="text-sm text-gray-600 mb-3">📸 Sube una foto tuya o de esta semana (opcional)</p>
+                <input type="file" id="photoUpload" accept="image/*" class="block mx-auto text-sm text-gray-500 file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-sm file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                <div id="preview" class="mt-4 hidden">
+                    <img id="previewImg" class="mx-auto max-h-48 rounded-2xl shadow">
+                </div>
+            </div>
+
+            <form id="testForm">
+                <!-- 5 Multiple Choice Questions -->
+                <div class="space-y-10">
+                    <div>
+                        <p class="font-semibold mb-3">1. ¿Qué es lo más importante de la identidad judía según la sesión?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2"><input type="radio" name="q1" value="a"> La comida</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q1" value="b"> La conexión con la historia y valores</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q1" value="c"> El idioma</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold mb-3">2. ¿En qué país latinoamericano hay una de las comunidades judías más antiguas?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2"><input type="radio" name="q2" value="a"> México</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q2" value="b"> Argentina</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q2" value="c"> Brasil</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold mb-3">3. ¿Qué significa "Tikkun Olam"?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2"><input type="radio" name="q3" value="a"> Estudiar Torah</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q3" value="b"> Reparar el mundo</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q3" value="c"> Cantar</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold mb-3">4. ¿Cuál es una de las actividades principales del programa?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2"><input type="radio" name="q4" value="a"> Deportes</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q4" value="b"> Sesiones semanales + reflexiones</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q4" value="c"> Viajes</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold mb-3">5. ¿Para qué edades es Jóvenes Unidos?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2"><input type="radio" name="q5" value="a"> 10-14 años</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q5" value="b"> 15-18 años</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q5" value="c"> 19-25 años</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-8 bg-blue-600 hover:bg-red-500 text-white py-4 rounded-2xl text-xl font-semibold transition">
+                    Enviar Respuestas
+                </button>
+            </form>
+
+            <!-- Results -->
+            <div id="result" class="hidden mt-8 p-8 bg-green-50 rounded-3xl text-center">
+                <h3 class="text-2xl font-bold text-green-700 mb-4">¡Prueba Terminada!</h3>
+                <p id="score" class="text-6xl font-bold text-green-600 mb-6">5/5</p>
+                
+                <button onclick="finishTest()" 
+                        class="bg-blue-600 hover:bg-red-500 text-white px-10 py-4 rounded-2xl text-lg font-semibold transition">
+                    Finalizar
+                </button>
+            </div>
+
+            <!-- Final Shabbat Message -->
+            <div id="shabbatMessage" class="hidden mt-8 p-10 bg-blue-50 rounded-3xl text-center">
+                <div class="text-6xl mb-6">🕯️</div>
+                <h2 class="text-3xl font-bold text-blue-700 mb-4">Shabbat Shalom</h2>
+                <p class="text-xl text-gray-700">Muchas gracias por participar esta semana.<br>¡Te esperamos la próxima semana!</p>
+                <button onclick="location.reload()" class="mt-8 bg-blue-600 text-white px-8 py-3 rounded-2xl">Volver al Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple auto-grading (change correct answers as needed)
+            const correct = { q1: 'b', q2: 'b', q3: 'b', q4: 'b', q5: 'b' };
+            let score = 0;
+            for (let i = 1; i <= 5; i++) {
+                const ans = document.querySelector(`input[name="q${i}"]:checked`);
+                if (ans && ans.value === correct[`q${i}`]) score++;
+            }
+
+            document.getElementById('score').textContent = `${score}/5`;
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('testForm').classList.add('hidden');
+        });
+
+        function finishTest() {
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('shabbatMessage').classList.remove('hidden');
+        }
+
+        // Photo preview
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('previewImg').src = ev.target.result;
+                    document.getElementById('preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

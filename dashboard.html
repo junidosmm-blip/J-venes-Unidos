@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Jóvenes Unidos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-100">
+    <div class="max-w-5xl mx-auto p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 id="dashboard-title" class="text-4xl font-bold text-blue-700">Bienvenido/a al Dashboard</h1>
+                <p id="week-info" class="text-gray-600">Semana 3 • Julio 2026</p>
+            </div>
+            <button onclick="toggleLanguage()" class="px-5 py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50">EN / ES</button>
+        </div>
+
+        <!-- Currículo Semanal -->
+        <div class="bg-white rounded-3xl shadow p-8 mb-8">
+            <h2 id="curriculum-title" class="text-2xl font-semibold mb-6">📚 Currículo Semanal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="semana3-sesion1.pdf" target="_blank" class="block p-6 bg-blue-50 hover:bg-blue-100 rounded-2xl transition text-center">
+                    <span class="block text-blue-600 text-2xl mb-2">📖</span>
+                    <span class="font-semibold block">Sesión 1: Identidad Judía</span>
+                    <span class="text-sm text-gray-500">Descargar PDF</span>
+                </a>
+                <a href="semana3-sesion2.pdf" target="_blank" class="block p-6 bg-blue-50 hover:bg-blue-100 rounded-2xl transition text-center">
+                    <span class="block text-blue-600 text-2xl mb-2">📖</span>
+                    <span class="font-semibold block">Sesión 2: Historia en Latinoamérica</span>
+                    <span class="text-sm text-gray-500">Descargar PDF</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Weekly Test -->
+        <div class="bg-white rounded-3xl shadow p-8 mb-8">
+            <h2 id="test-title" class="text-2xl font-semibold mb-4">📝 Prueba Semanal</h2>
+            <p id="test-desc" class="mb-6 text-gray-600">Responde las preguntas de esta semana.</p>
+            <a href="test.html" target="_blank" class="inline-block bg-blue-600 hover:bg-red-500 text-white px-8 py-3 rounded-2xl font-semibold transition">
+                Comenzar Prueba Semanal
+            </a>
+        </div>
+
+        <!-- Participation - Updated Monthly View -->
+        <div class="bg-white rounded-3xl shadow p-8">
+            <h2 id="stats-title" class="text-2xl font-semibold mb-6">📊 Tu Participación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <p class="text-sm text-gray-500">Este mes</p>
+                    <p class="text-5xl font-bold text-blue-700">3/4</p>
+                    <p class="text-sm text-gray-500 mt-1">sesiones</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-3">Promedio de participación</p>
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1 bg-gray-200 rounded-full h-5">
+                            <div class="bg-green-500 h-5 rounded-full w-[75%]"></div>
+                        </div>
+                        <span class="font-bold text-green-600 text-xl">75%</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-500">Racha actual</p>
+                    <p class="text-5xl font-bold text-orange-500">4 semanas 🔥</p>
+                </div>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-6">
+                Meta mensual: Asistir a 3 de 4 sesiones
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            if (currentLang === 'en') {
+                document.getElementById('dashboard-title').textContent = "Welcome to your Dashboard";
+                document.getElementById('week-info').textContent = "Week 3 • July 2026";
+                document.getElementById('curriculum-title').textContent = "📚 Weekly Curriculum";
+                document.getElementById('test-title').textContent = "📝 Weekly Test";
+                document.getElementById('test-desc').textContent = "Answer this week's questions.";
+                document.getElementById('stats-title').textContent = "📊 Your Participation";
+            } else {
+                document.getElementById('dashboard-title').textContent = "Bienvenido/a al Dashboard";
+                document.getElementById('week-info').textContent = "Semana 3 • Julio 2026";
+                document.getElementById('curriculum-title').textContent = "📚 Currículo Semanal";
+                document.getElementById('test-title').textContent = "📝 Prueba Semanal";
+                document.getElementById('test-desc').textContent = "Responde las preguntas de esta semana.";
+                document.getElementById('stats-title').textContent = "📊 Tu Participación";
+            }
+        }
+    </script>
+</body>
+</html>
