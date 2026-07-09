@@ -1,0 +1,19 @@
+backend:
+  name: github
+  repo: junidosmm-blip/J-venes-Unidos
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Home Page"
+        name: "home"
+        file: "index.html"
+        fields:
+          - {label: Hero Title, name: heroTitle, widget: string, required: false}
+          - {label: Hero Subtitle, name: heroSubtitle, widget: string, required: false}
+          - {label: Hero Description, name: heroDesc, widget: text, required: false}
